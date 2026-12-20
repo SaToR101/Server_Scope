@@ -1,0 +1,18 @@
+services:
+  server:
+    build: .
+    ports:
+      - "29741:29741/udp"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      MIN_PLAYERS: "2"     # 2–6
+      START_DELAY: "10"    # 1–300 секунд
+      BULLET_SPEED: "60"   # 40–90
+      TURN_SPEED: "17"     # 11–23
+      WHITE_MS: "90"       # 30–240
+      GOLD_MS: "150"       # 60–240
+      LATE_MS: "120"       # 0–200
+      RADIUS_TENTHS: "11"  # 7–21, в десятых долях
+      LOOK_AHEAD: "1"      # 0 или 1
