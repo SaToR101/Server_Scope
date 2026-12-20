@@ -1,6 +1,4 @@
-FROM ubuntu:24.04 AS build
-RUN apt-get update && apt-get install -y --no-install-recommends g++ \
-    && rm -rf /var/lib/apt/lists/*
+FROM gcc:15 AS build
 WORKDIR /src
 COPY game.h duel.h network.h server.h server.cpp test_online.cpp ./
 RUN g++ -std=c++17 -O2 -ffast-math test_online.cpp -o /tmp/test-online \
